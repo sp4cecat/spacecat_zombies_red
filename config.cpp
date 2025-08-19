@@ -14,6 +14,7 @@ class CfgPatches
 class CfgMods
 {
     class ZombieBase;
+
 	class spacecat_zombies_red
 	{
 		dir="spacecat_zombies_red";
@@ -49,50 +50,134 @@ class CfgMods
 class CfgVehicles
 {
     class ZombieMaleBase;
+    class DamageSystem;
+    class GlobalHealth;
+    class DamageZones;
 	class spacecat_ZmbM_NBC_Red: ZombieMaleBase
 	{
 		scope=2;
 		model="\DZ\characters\zombies\NBCInfected_Grey.p3d";
 		hiddenSelectionsMaterials[]=
 		{
-			"dz\characters\zombies\data\npacecat_nbcinfected_red.rvmat"
+			"spacecat_zombies_red\data\spacecat_nbcinfected_red.rvmat"
 		};
 		hiddenSelectionsTextures[]=
 		{
 			"spacecat_zombies_red\data\spacecat_nbcinfected_red.paa"
 		};
 		aiAgentTemplate="InfectedSoldier_Officer";
+
+        class DamageSystem
+        {
+            class GlobalHealth
+            {
+                class Health
+                {
+                    hitpoints=300;
+                };
+            };
+            class DamageZones
+            {
+                class Head
+                {
+                    class Health
+                    {
+                        hitpoints=100;
+                    };
+                };
+                class Torso
+                {
+                    class Health
+                    {
+                        hitpoints=300;
+                    };
+                    class ArmorType
+                    {
+                        class Melee
+                        {
+                            class Health
+                            {
+                                damage=1;
+                            };
+                        };
+                        class FragGrenade
+                        {
+                            class Health
+                            {
+                                damage=2;
+                            };
+                        };
+                    };
+                };
+                class LeftArm
+                {
+                    class Health
+                    {
+                        hitpoints=300;
+                    };
+                };
+                class RightArm
+                {
+                    class Health
+                    {
+                        hitpoints=300;
+                    };
+                };
+                class LeftLeg
+                {
+                    class Health
+                    {
+                        hitpoints=300;
+                    };
+                };
+                class RightLeg
+                {
+                    class Health
+                    {
+                        hitpoints=300;
+                    };
+                };
+                class LeftFoot
+                {
+                    class Health
+                    {
+                        hitpoints=300;
+                    };
+                };
+                class RightFoot
+                {
+                    class Health
+                    {
+                        hitpoints=300;
+                    };
+                };
+            };
+        };
 		class AttackActions
 		{
 			class AttackLong
 			{
-				attackName="attackLong";
-				ammoType="MeleeSoldierInfectedLong";
+				ammoType="MeleeMummyInfectedLong";
 			};
 			class AttackRun
 			{
-				attackName="attackRun";
-				ammoType="MeleeSoldierInfected";
+				ammoType="MeleeMummyInfected";
 			};
 			class AttackShort
 			{
-				attackName="attackShort";
-				ammoType="MeleeSoldierInfected";
+				ammoType="MeleeMummyInfected";
 			};
 			class AttackShortLow
 			{
-				attackName="attackShortLow";
-				ammoType="MeleeSoldierInfected";
+				ammoType="MeleeMummyInfected";
 			};
 			class CrawlAttackMove
 			{
-				attackName="crawlAttackMove";
-				ammoType="MeleeSoldierInfected";
+				ammoType="MeleeMummyInfected";
 			};
 			class CrawlAttackStill
 			{
-				attackName="crawlAttackStill";
-				ammoType="MeleeSoldierInfected";
+				ammoType="MeleeMummyInfected";
 			};
 		};
 		class AnimEvents
@@ -309,44 +394,6 @@ class CfgVehicles
 				{
 					soundSet="ZmbM_Normal_Old_CallToArmsShort_Soundset";
 					id=20;
-				};
-			};
-		};
-		class DamageSystem
-		{
-			class GlobalHealth
-			{
-				class Health
-				{
-					hitpoints=115;
-					healthLevels[]=
-					{
-
-						{
-							1,
-							{}
-						},
-
-						{
-							0.69999999,
-							{}
-						},
-
-						{
-							0.5,
-							{}
-						},
-
-						{
-							0.30000001,
-							{}
-						},
-
-						{
-							0,
-							{}
-						}
-					};
 				};
 			};
 		};

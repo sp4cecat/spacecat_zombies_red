@@ -173,6 +173,6 @@ class Stage7
 };
 class Stage8
 {
-	texture="spacecat_zombies_red\data\spacecat_nbcinfected_red_emmisive";
+	texture="spacecat_zombies_red\data\spacecat_nbcinfected_red_emmisive.paa";
 	texGen="0";
 };
